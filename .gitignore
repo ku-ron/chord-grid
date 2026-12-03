@@ -1,0 +1,6 @@
+.DS_Store
+.claude/settings.local.json
+
+# 動作確認用に貼り付けたChordWikiのソース（歌詞を含む）は公開しない
+samples/
+*.chordpro.txt
