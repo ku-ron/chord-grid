@@ -102,9 +102,9 @@ textarea{width:100%;min-height:220px;font:15px/1.5 ui-monospace,Menlo,monospace;
 </div>
 <main>
   <details class="src" id="srcBox">
-    <summary>ChordWikiのソースを貼り付け</summary>
+    <summary>コード譜（ChordPro形式）を貼り付け</summary>
     <div class="srcbody">
-      <p>ChordWikiの曲ページで「編集」を開き、テキスト欄の中身をすべてコピーして貼り付けてください。<code>|</code> と <code>[|]</code> を小節線、<code>-</code> を8分、<code>=</code> を16分、<code>&gt;</code> をアクセント付きの8分（そこからコードが始まる）、<code>≧</code> をアクセント付きの16分、<code>○</code> を小節の残りいっぱいの白玉として読みます。<code>(2/4)</code> のような拍子の指定と、<code>(rit.)</code> <code>(fermata)</code> のような演奏の注記は小節の上に小さく出します。</p>
+      <p>ChordPro形式のコード譜を貼り付けると、小節を等幅に並べて表示します。<code>|</code> と <code>[|]</code> を小節線、<code>-</code> を8分、<code>=</code> を16分、<code>&gt;</code> をアクセント付きの8分（そこからコードが始まる）、<code>≧</code> をアクセント付きの16分、<code>○</code> を小節の残りいっぱいの白玉として読みます。<code>(2/4)</code> のような拍子の指定と、<code>(rit.)</code> <code>(fermata)</code> のような演奏の注記は小節の上に小さく出します。</p>
       <textarea id="src" spellcheck="false" placeholder="{title:曲名}&#10;{key:F}&#10;|[F]---- ---[G7]&gt;|---- ----|&#10;[|][F][----]うた[---]のこ[Bb][-]と[|]"></textarea>
       <div class="btns"><button id="clear">消去</button><button id="loadSample">サンプルを表示</button></div>
     </div>
@@ -460,7 +460,7 @@ function render(){
   if(perRow<want&&!srcMode) notes+='<p class="fitnote">画面幅に合わせて1行を'+perRow+'小節にしています</p>';
   if(perRow<want&&srcMode) notes+='<p class="fitnote">画面幅に合わせて、1行が'+perRow+'小節を超える行は折り返しています</p>';
   notes+='<div class="legend"><span><i></i>コードの頭</span><span><i class="a"></i>アクセント（＞ ≧）</span><span><i class="o"></i>白玉（○）</span><span><i class="u"></i>リズム記号なし（コード数で等分）</span></div>';
-  if(!song.items.some(i=>i.type==='line'||i.type==='free')) html='<div class="empty">コードが見つかりませんでした。ChordWikiの「編集」画面のテキストを貼り付けてください。</div>';
+  if(!song.items.some(i=>i.type==='line'||i.type==='free')) html='<div class="empty">コードが見つかりませんでした。<code>[C]</code> のようにコードを角括弧で書いたテキストを貼り付けてください。</div>';
   body.innerHTML=notes+html;
 
   // コード名が前と重なる場合は上の段へ（頭の位置は保ったまま）。3段でも重なるなら1行の小節数を減らす
